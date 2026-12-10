@@ -1,0 +1,29 @@
+---
+type: Architecture
+description: How oriz-dev-tools builds and serves 15 browser-only developer utilities at /dev-tools/.
+tags: [architecture, nextjs, cloudflare, dev-tools]
+generated:
+  by: claude
+  at: 2026-12-11
+---
+
+# Architecture
+
+## Routes and basePath
+
+- `next.config.mjs` sets `basePath: '/dev-tools'`, `output: 'export'` and `trailingSlash: true`.
+- `wrangler.jsonc` serves `./out` with `assets.base_path: '/dev-tools'`, `not_found_handling: '404-page'` and `html_handling: 'auto-trailing-slash'`.
+- No `main` Worker script is configured, so static asset requests do not invoke Worker code.
+
+## Tool groups (15 routes)
+
+- **JSON & Data**: `/json/`, `/json-to-ts/`, `/convert/`, `/diff/`
+- **Encoding & Security**: `/jwt/`, `/hash/`, `/base64/`, `/url-encode/`, `/uuid/`
+- **Patterns, SQL & Cron**: `/regex/`, `/cron/`, `/sql/`
+- **Network, Time & Diagrams**: `/timestamp/`, `/subnet/`, `/diagram/`
+
+## Build pipeline
+
+- `pnpm build` runs `next build --webpack && node scripts/postbuild.ts`.
+- `scripts/postbuild.ts` flattens Next.js 16 RSC segment folders, verifies no unprefixed `/_next/` URLs exist, builds the Pagefind index into `out/pagefind/`, and enforces the 19,000 output-file cap.
+- `scripts/check-budget.ts` enforces the 220 KB gzip first-load JS budget on every exported HTML page.

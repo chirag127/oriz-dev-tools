@@ -1,0 +1,17 @@
+{
+  "name": "Oriz Dev Tools",
+  "short_name": "Dev Tools",
+  "description": "Free browser-only developer tools on oriz.in: JSON, JWT, hash, regex, cron, SQL, diff, subnet and Mermaid diagrams.",
+  "start_url": "/dev-tools/",
+  "scope": "/dev-tools/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "icons": [
+    {
+      "src": "/dev-tools/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
