@@ -36,6 +36,7 @@ export type DevToolSlug =
   | 'json-to-ts'
   | 'convert'
   | 'diff'
+  | 'value-score'
   | 'jwt'
   | 'hash'
   | 'base64'
@@ -219,6 +220,49 @@ export const DEV_TOOLS: readonly DevToolMeta[] = [
       },
     ],
     related: ['json', 'json-to-ts', 'convert'],
+  },
+  {
+    slug: 'value-score',
+    name: 'Stock Value Score Ranker',
+    shortName: 'Value Score',
+    group: 'data',
+    tagline:
+      'Paste P/E, P/B, sales and dividend yield for a list of stocks and rank them by a multi-factor value score.',
+    description:
+      'Browser-only stock value screen: cross-sectional z-scores of E/P, B/P, S/P and dividend yield, combined with the NSE Nifty500 Value 50 transform, plus a 3-factor alternate ranking. Nothing leaves your device.',
+    howToTitle: 'How to rank stocks by value score',
+    steps: [
+      {
+        title: 'Paste a ratio table',
+        text: 'Paste CSV or TSV with a ticker column and any of pe, pb, sales, market_cap and dividend_yield, or load the sample.',
+      },
+      {
+        title: 'Pick the ranking method',
+        text: 'Use the 4-factor Value 50 style score, or the 3-factor score that leaves out dividend yield.',
+      },
+      {
+        title: 'Copy or download the ranking',
+        text: 'Copy the ranked table as CSV or download it as a file.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How is the value score calculated?',
+        answer:
+          'Each factor (1/PE, 1/PB, sales/market cap, dividend yield) becomes a z-score across the stocks you paste. The average z becomes 1 + z when z is above 0, or 1 / (1 - z) otherwise. A higher score means cheaper.',
+      },
+      {
+        question: 'What happens when a ratio is missing or negative?',
+        answer:
+          'The stock is scored on the factors it has. A loss-making P/E or a negative P/B is treated as missing. A stock with no valid factor is dropped, never filled with invented numbers.',
+      },
+      {
+        question: 'Is this investment advice?',
+        answer:
+          'No. It is a quantitative screen for general information. Scores are relative to the list you paste, and a low valuation can be a value trap.',
+      },
+    ],
+    related: ['convert', 'json', 'diff'],
   },
   {
     slug: 'jwt',

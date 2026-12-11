@@ -1,6 +1,6 @@
 ---
 type: Architecture
-description: How oriz-dev-tools builds and serves 15 browser-only developer utilities at /dev-tools/.
+description: How oriz-dev-tools builds and serves 16 browser-only developer utilities at /dev-tools/.
 tags: [architecture, nextjs, cloudflare, dev-tools]
 generated:
   by: claude
@@ -15,9 +15,9 @@ generated:
 - `wrangler.jsonc` serves `./out` with `assets.base_path: '/dev-tools'`, `not_found_handling: '404-page'` and `html_handling: 'auto-trailing-slash'`.
 - No `main` Worker script is configured, so static asset requests do not invoke Worker code.
 
-## Tool groups (15 routes)
+## Tool groups (16 routes)
 
-- **JSON & Data**: `/json/`, `/json-to-ts/`, `/convert/`, `/diff/`
+- **JSON & Data**: `/json/`, `/json-to-ts/`, `/convert/`, `/diff/`, `/value-score/`
 - **Encoding & Security**: `/jwt/`, `/hash/`, `/base64/`, `/url-encode/`, `/uuid/`
 - **Patterns, SQL & Cron**: `/regex/`, `/cron/`, `/sql/`
 - **Network, Time & Diagrams**: `/timestamp/`, `/subnet/`, `/diagram/`

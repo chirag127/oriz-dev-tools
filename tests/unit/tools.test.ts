@@ -139,7 +139,7 @@ describe('Diff, Converters, Network, Time & Diagrams', () => {
     );
     expect(svgDimensions('<svg viewBox="0 0 400 200"></svg>')).toEqual({ w: 400, h: 200 });
 
-    expect(DEV_TOOLS).toHaveLength(15);
+    expect(DEV_TOOLS).toHaveLength(16);
     for (const t of DEV_TOOLS) {
       expect(getDevTool(t.slug).name).toBe(t.name);
       expect(getRelatedTools(t.slug).length).toBeGreaterThan(0);

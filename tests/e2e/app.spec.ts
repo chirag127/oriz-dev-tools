@@ -9,6 +9,7 @@ const TOOL_SLUGS = [
   'json-to-ts',
   'convert',
   'diff',
+  'value-score',
   'jwt',
   'hash',
   'base64',
@@ -119,6 +120,18 @@ test('interactive: Subnet Calculator computes CIDR details', async ({ page }) =>
   await page.locator('#subnet-cidr').fill('10.20.30.40/26');
   await expect(page.getByText('10.20.30.0/26')).toBeVisible();
   await expect(page.getByText('62 usable hosts')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('interactive: Value Score ranks the sample and switches method', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto(`${BASE}/value-score/`);
+  const firstRow = page.getByTestId('value-table').locator('tbody tr').first();
+  await expect(firstRow).toContainText('RECLTD');
+  await page.locator('#value-input').fill('ticker,pe,pb\nAAA,40,8\nBBB,5,0.7');
+  await expect(firstRow).toContainText('BBB');
+  await page.getByRole('button', { name: '3-factor (no dividend)' }).click();
+  await expect(firstRow).toContainText('BBB');
   expect(errors).toEqual([]);
 });
 

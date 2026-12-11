@@ -31,7 +31,7 @@ export function ToolDirectory() {
         <Input
           type="search"
           aria-label="Filter developer tools"
-          placeholder="Filter 15 tools (JSON, JWT, regex, cron, subnet...)"
+          placeholder="Filter 16 tools (JSON, JWT, regex, cron, subnet...)"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           className="pl-9"
