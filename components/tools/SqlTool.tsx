@@ -74,6 +74,7 @@ export default function SqlTool() {
       </div>
 
       <AiPanel
+        feature="dev-tools.sql-explain"
         title="Explain a query or a database error (optional AI)"
         instruction="You are a database tutor. Explain the SQL query or the database error in short plain English: what it does, then any likely bug or fix. Do not invent table data."
         placeholder="Paste a query or an error such as: ERROR: column &quot;orders&quot; does not exist"

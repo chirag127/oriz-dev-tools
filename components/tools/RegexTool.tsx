@@ -162,6 +162,7 @@ export default function RegexTool() {
       </section>
 
       <AiPanel
+        feature="dev-tools.regex-draft"
         title="Draft a regex from plain words (optional AI)"
         instruction="You write JavaScript regular expressions. Reply with only the regex literal in the form /pattern/flags. No explanation."
         placeholder="For example: Indian PAN numbers like ABCDE1234F"

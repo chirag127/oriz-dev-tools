@@ -108,6 +108,7 @@ export default function DiagramTool() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <AiPanel
+          feature="dev-tools.diagram-draft"
           title="Describe a diagram (optional AI)"
           instruction="You generate Mermaid.js diagrams. Pick the best type (flowchart, sequenceDiagram, erDiagram, classDiagram, gantt, stateDiagram-v2). Reply with only the Mermaid code, no fences, no prose."
           placeholder="For example: user logs in, server checks password, on success show dashboard"
@@ -115,6 +116,7 @@ export default function DiagramTool() {
           onResult={(answer) => setCode(stripMermaidFences(answer))}
         />
         <AiPanel
+          feature="dev-tools.diagram-fix"
           title="Fix a syntax error (optional AI)"
           instruction="You fix Mermaid.js syntax. The user gives broken Mermaid code. Reply with only the corrected Mermaid code, keeping node labels and intent. No fences, no prose."
           placeholder="Paste broken Mermaid code here"

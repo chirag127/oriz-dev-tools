@@ -93,6 +93,7 @@ export default function CronTool() {
       )}
 
       <AiPanel
+        feature="dev-tools.cron-draft"
         title="Plain words to cron (optional AI)"
         instruction="Convert the schedule description into a standard 5-field Unix cron expression. Reply with only the 5 fields separated by spaces."
         placeholder="For example: every weekday at 6:30 pm"

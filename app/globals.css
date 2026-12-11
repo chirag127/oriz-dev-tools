@@ -113,12 +113,6 @@
   }
 }
 
-/* Workaround for a kit bug: the header search button's aria-label omits its visible "Ctrl K" hint, which fails
-   axe label-content-name-mismatch (WCAG 2.5.3). Hide the hint until @chirag127/layout fixes it. */
-.oriz-shell header search kbd {
-  display: none !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

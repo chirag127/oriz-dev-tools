@@ -1,13 +1,16 @@
 'use client';
 
-import { AiAssist } from '@chirag127/ai-settings';
+import { AiAssist, privacyFor, useAiSettings } from '@chirag127/ai-settings';
 import { AI_THIRD_PARTY_NOTICE } from '@chirag127/oz-ai';
 import { SparklesIcon } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Label, Textarea } from '@/components/ui/fields';
-import { getAiClient } from '@/lib/ai';
+import { getAiClient, getAiSettingsStore } from '@/lib/ai';
+import { type AiFeatureId, aiFeature } from '@/lib/ai-features';
 
 interface AiPanelProps {
+  /** Feature id from lib/ai-features.ts. It picks the privacy level: the user's choice, never looser than the floor. */
+  readonly feature: AiFeatureId;
   /** Heading shown above the prompt box. */
   readonly title: string;
   /** System instruction sent to the AI chain. */
@@ -24,10 +27,21 @@ interface AiPanelProps {
 
 /**
  * Optional AI helper: a prompt box plus the shared <AiAssist> button from @chirag127/ai-settings.
+ * Every request goes through the default oz-ai chain at the feature's privacy level.
  * Nothing is sent until the user clicks and accepts the once-per-device consent. No ads render near it.
  */
-export function AiPanel({ title, instruction, placeholder, label, onResult, initial = '' }: AiPanelProps) {
+export function AiPanel({
+  feature,
+  title,
+  instruction,
+  placeholder,
+  label,
+  onResult,
+  initial = '',
+}: AiPanelProps) {
   const id = useId();
+  const settings = useAiSettings(getAiSettingsStore());
+  const privacy = privacyFor(settings, feature, aiFeature(feature).floor);
   const [prompt, setPrompt] = useState(initial);
   const [answer, setAnswer] = useState('');
 
@@ -52,6 +66,7 @@ export function AiPanel({ title, instruction, placeholder, label, onResult, init
         <AiAssist
           client={getAiClient()}
           instruction={instruction}
+          privacy={privacy}
           value={prompt}
           label={label}
           disabled={!prompt.trim()}
